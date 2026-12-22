@@ -1,0 +1,37 @@
+<!-- Copyright The OpenTelemetry Authors
+     SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" width="960" height="456" role="img" aria-labelledby="title desc">
+<title id="title">Graceful shutdown flushes a partial batch</title>
+<desc id="desc">Seven marked logs enter a batch that normally flushes at 64 records or after an hour.</desc>
+<defs><marker id="arr" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#425f6a"/></marker></defs>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="1" y="1" width="958" height="454" rx="15" fill="white" stroke="#c8d8df"/>
+<path d="M16 1H944Q959 1 959 16V96H1V16Q1 1 16 1" fill="#173b48"/>
+<text x="30" y="42" font-size="28" font-weight="700" text-anchor="start" fill="white">Graceful shutdown flushes a partial batch</text>
+<text x="31" y="73" font-size="17" font-weight="400" text-anchor="start" fill="#d2e7ed">Seven marked logs enter a batch that normally flushes at 64 records or after an hour.</text>
+<text x="28" y="137" font-size="15" font-weight="700" text-anchor="start" fill="#066757">01   BEFORE SHUTDOWN</text>
+<rect x="28" y="155" width="278" height="99" rx="9" fill="#fff5e4" stroke="#e4bd85"/>
+<text x="50" y="187" font-size="19" font-weight="700" text-anchor="start" fill="#153540">Batch has all 7 logs</text>
+<rect x="51" y="207" width="17" height="17" rx="4" fill="#9a4a09" stroke="#9a4a09"/><rect x="79" y="207" width="17" height="17" rx="4" fill="#9a4a09" stroke="#9a4a09"/><rect x="107" y="207" width="17" height="17" rx="4" fill="#9a4a09" stroke="#9a4a09"/><rect x="135" y="207" width="17" height="17" rx="4" fill="#9a4a09" stroke="#9a4a09"/><rect x="163" y="207" width="17" height="17" rx="4" fill="#9a4a09" stroke="#9a4a09"/><rect x="191" y="207" width="17" height="17" rx="4" fill="#9a4a09" stroke="#9a4a09"/><rect x="219" y="207" width="17" height="17" rx="4" fill="#9a4a09" stroke="#9a4a09"/>
+<path d="M311 205H366" stroke="#425f6a" stroke-width="2" fill="none" marker-end="url(#arr)" />
+<rect x="371" y="155" width="219" height="99" rx="9" fill="#f3f7fa" stroke="#cedce3"/>
+<text x="480" y="196" font-size="19" font-weight="700" text-anchor="middle" fill="#153540">Durable buffer</text>
+<text x="480" y="225" font-size="16" font-weight="400" text-anchor="middle" fill="#425f6a">Awaiting flush</text>
+<path d="M595 205H649" stroke="#425f6a" stroke-width="2" fill="none" marker-end="url(#arr)" />
+<rect x="654" y="155" width="278" height="99" rx="9" fill="#f3f7fa" stroke="#cedce3"/>
+<text x="674" y="191" font-size="20" font-weight="700" text-anchor="start" fill="#153540">OTLP sink</text>
+<text x="674" y="225" font-size="17" font-weight="400" text-anchor="start" fill="#425f6a">0 records received</text>
+<text x="28" y="296" font-size="15" font-weight="700" text-anchor="start" fill="#066757">02   GRACEFUL SHUTDOWN</text>
+<rect x="28" y="314" width="278" height="86" rx="9" fill="#f3f7fa" stroke="#cedce3"/>
+<text x="50" y="349" font-size="19" font-weight="700" text-anchor="start" fill="#153540">Batch flushes</text>
+<text x="50" y="378" font-size="17" font-weight="400" text-anchor="start" fill="#425f6a">7 records released</text>
+<path d="M311 357H366" stroke="#425f6a" stroke-width="2" fill="none" marker-end="url(#arr)" />
+<rect x="371" y="314" width="219" height="86" rx="9" fill="#f3f7fa" stroke="#cedce3"/>
+<text x="480" y="349" font-size="19" font-weight="700" text-anchor="middle" fill="#153540">Durable buffer</text>
+<text x="480" y="378" font-size="17" font-weight="400" text-anchor="middle" fill="#425f6a">Forwards all 7</text>
+<path d="M595 357H649" stroke="#425f6a" stroke-width="2" fill="none" marker-end="url(#arr)" />
+<rect x="654" y="314" width="278" height="86" rx="9" fill="#eaf7f3" stroke="#9bcfc1"/>
+<text x="674" y="346" font-size="18" font-weight="700" text-anchor="start" fill="#066757">Every ID exactly once</text>
+<rect x="675" y="362" width="17" height="17" rx="4" fill="#066757" stroke="#066757"/><rect x="703" y="362" width="17" height="17" rx="4" fill="#066757" stroke="#066757"/><rect x="731" y="362" width="17" height="17" rx="4" fill="#066757" stroke="#066757"/><rect x="759" y="362" width="17" height="17" rx="4" fill="#066757" stroke="#066757"/><rect x="787" y="362" width="17" height="17" rx="4" fill="#066757" stroke="#066757"/><rect x="815" y="362" width="17" height="17" rx="4" fill="#066757" stroke="#066757"/><rect x="843" y="362" width="17" height="17" rx="4" fill="#066757" stroke="#066757"/>
+<text x="28" y="435" font-size="17" font-weight="400" text-anchor="start" fill="#425f6a">The observer pipeline still delivers on its original generation.</text>
+</g></svg>

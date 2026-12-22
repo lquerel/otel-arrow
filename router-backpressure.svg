@@ -1,0 +1,40 @@
+<!-- Copyright The OpenTelemetry Authors
+     SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 453" width="960" height="453" role="img" aria-labelledby="title desc">
+<title id="title">Type router under backpressure</title>
+<desc id="desc">One backend holds its response to a log export. The metrics route stays idle.</desc>
+<defs><marker id="arr" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#425f6a"/></marker></defs>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="1" y="1" width="958" height="451" rx="15" fill="white" stroke="#c8d8df"/>
+<path d="M16 1H944Q959 1 959 16V96H1V16Q1 1 16 1" fill="#173b48"/>
+<text x="30" y="42" font-size="28" font-weight="700" text-anchor="start" fill="white">Type router under backpressure</text>
+<text x="31" y="73" font-size="17" font-weight="400" text-anchor="start" fill="#d2e7ed">One backend holds its response to a log export. The metrics route stays idle.</text>
+<text x="28" y="136" font-size="15" font-weight="700" text-anchor="start" fill="#066757">01   ESTABLISH SATURATION</text>
+<text x="930" y="136" font-size="15" text-anchor="end" fill="#425f6a">Example snapshot · counts can vary</text>
+<rect x="28" y="166" width="175" height="122" rx="9" fill="#f3f7fa" stroke="#cedce3"/>
+<text x="116" y="197" font-size="18" font-weight="700" text-anchor="middle" fill="#153540">Upstream</text>
+<rect x="93" y="213" width="17" height="17" rx="4" fill="#26569a" stroke="#26569a"/><rect x="121" y="213" width="17" height="17" rx="4" fill="#26569a" stroke="#26569a"/>
+<text x="116" y="263" font-size="16" font-weight="400" text-anchor="middle" fill="#425f6a">2 queued</text>
+<path d="M207 227H239" stroke="#425f6a" stroke-width="2" fill="none" marker-end="url(#arr)" />
+<rect x="244" y="166" width="176" height="122" rx="9" fill="#edf4ff" stroke="#becfeb"/>
+<text x="332" y="197" font-size="18" font-weight="700" text-anchor="middle" fill="#153540">Type router</text>
+<path d="M326 211V234M338 211V234" fill="none" stroke="#26569a" stroke-width="6"/>
+<text x="332" y="263" font-size="16" font-weight="400" text-anchor="middle" fill="#425f6a">Admission paused</text>
+<path d="M424 227H484" stroke="#425f6a" stroke-width="2" fill="none" marker-end="url(#arr)" />
+<rect x="490" y="166" width="206" height="122" rx="9" fill="#fff5e4" stroke="#e4bd85"/>
+<text x="593" y="197" font-size="18" font-weight="700" text-anchor="middle" fill="#153540">Logs queue</text>
+<rect x="542" y="213" width="17" height="17" rx="4" fill="#9a4a09" stroke="#9a4a09"/><rect x="570" y="213" width="17" height="17" rx="4" fill="#9a4a09" stroke="#9a4a09"/><rect x="598" y="213" width="17" height="17" rx="4" fill="#9a4a09" stroke="#9a4a09"/><rect x="626" y="213" width="17" height="17" rx="4" fill="#9a4a09" stroke="#9a4a09"/>
+<text x="593" y="263" font-size="16" font-weight="700" text-anchor="middle" fill="#9a4a09">4 of 4 slots full</text>
+<path d="M700 227H743" stroke="#425f6a" stroke-width="2" fill="none" marker-end="url(#arr)" />
+<rect x="748" y="166" width="184" height="122" rx="9" fill="#fff5e4" stroke="#e4bd85"/>
+<text x="840" y="197" font-size="18" font-weight="700" text-anchor="middle" fill="#153540">Backend</text>
+<rect x="832" y="213" width="17" height="17" rx="4" fill="#9a4a09" stroke="#9a4a09"/>
+<text x="840" y="263" font-size="16" font-weight="700" text-anchor="middle" fill="#9a4a09">1 held</text>
+<path d="M332 288V326H484" stroke="#425f6a" stroke-width="2" fill="none" marker-end="url(#arr)" />
+<rect x="490" y="303" width="442" height="46" rx="9" fill="#f3f7fa" stroke="#cedce3"/>
+<text x="711" y="332" font-size="17" font-weight="700" text-anchor="middle" fill="#425f6a">Metrics route     ·     0 logs</text>
+<text x="29" y="376" font-size="17" font-weight="400" text-anchor="start" fill="#425f6a">Control messages must keep advancing while data admission is paused.</text>
+<rect x="28" y="391" width="904" height="45" rx="9" fill="#eaf7f3" stroke="#9bcfc1"/>
+<text x="46" y="419" font-size="15" font-weight="700" text-anchor="start" fill="#066757">02   RELEASE</text>
+<text x="212" y="420" font-size="17" font-weight="700" text-anchor="start" fill="#066757">All requests succeed. Each log arrives once on the logs route.</text>
+</g></svg>

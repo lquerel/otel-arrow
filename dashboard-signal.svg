@@ -1,0 +1,60 @@
+<!-- Copyright The OpenTelemetry Authors
+     SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="632" viewBox="0 0 960 632" role="img" aria-labelledby="title desc">
+  <title id="title">Checking the dashboard's sent-message counter</title>
+  <desc id="desc">The Rust probe compares dashboard code with the YAML catalog and checks the counter declaration in the live schema. It reads both metrics APIs before and after a log reaches the file. A successful send must increase the matching counter on both APIs.</desc>
+  <style>
+    text {font: 18px 'DejaVu Sans',sans-serif;fill:#173743}
+    .h {font-size:28px;font-weight:bold;fill:white}
+    .sub {font-size:17px;fill:#d4e6eb}
+    .step {font-weight:bold;font-size:18px}
+    .tag {font-size:14px;font-weight:bold;letter-spacing:1px;fill:#306371}
+    .code {font:16px 'DejaVu Sans Mono',monospace;fill:#1d5390}
+    .small {font-size:16px;fill:#425e6c}
+    .good {font-weight:bold;fill:#096655}
+    .bad {font-weight:bold;fill:#963612}
+    .line {stroke:#cddce1;stroke-width:1.5}
+  </style>
+  <rect x="1" y="1" width="958" height="630" rx="14" fill="#fff" stroke="#c8d8df"/>
+  <path d="M15 1H945Q959 1 959 15V91H1V15Q1 1 15 1" fill="#173b48"/>
+  <text class="h" x="30" y="41">Checking the dashboard’s sent-message counter</text>
+  <text class="sub" x="30" y="71">The Rust probe checks what the chart reads, then verifies what a running engine returns.</text>
+  <text class="tag" x="30" y="126">01   MATCH THE CHART TO THE CATALOG</text>
+  <rect x="30" y="141" width="330" height="85" rx="9" fill="#f1f5f8" stroke="#cedce3"/>
+  <path d="M52 202V162M52 202H111" fill="none" stroke="#839da8" stroke-width="2"/>
+  <path d="M57 194H73V182H87V170H108" fill="none" stroke="#097866" stroke-width="4"/>
+  <text x="128" y="178" class="step">Channel chart</text>
+  <text x="128" y="204" class="small">Successful sends</text>
+  <path d="M378 183H467M387 175l-9 8 9 8M458 175l9 8-9 8" fill="none" stroke="#425e6c" stroke-width="2"/>
+  <text class="small" x="422" y="169" text-anchor="middle">compare</text>
+  <rect x="484" y="141" width="446" height="85" rx="9" fill="#edf4ff" stroke="#bed1eb"/>
+  <text class="step" x="503" y="168">telemetry-signals.yaml</text>
+  <text class="code" x="503" y="194">channel.sender.messages</text>
+  <text class="code" x="503" y="215">outcome = success</text>
+  <text class="tag" x="30" y="265">02   CHECK THE LIVE SCHEMA</text>
+  <text class="code" x="30" y="296">/api/v1/telemetry/live-schema</text>
+  <text x="362" y="296">The engine must declare the counter and its metadata.</text>
+  <path class="line" d="M30 320H930"/>
+  <text class="tag" x="30" y="351">03   MEASURE THE SAME CHANNEL BEFORE AND AFTER DELIVERY</text>
+  <g text-anchor="middle">
+    <rect x="30" y="368" width="210" height="53" rx="9" fill="#f1f5f8"/>
+    <text x="135" y="401" class="step">Read both APIs</text>
+    <rect x="280" y="368" width="400" height="53" rx="9" fill="#fff5e4" stroke="#e4bd85"/>
+    <text x="480" y="401" class="step">Send a log and confirm it in the file</text>
+    <rect x="720" y="368" width="210" height="53" rx="9" fill="#f1f5f8"/>
+    <text x="825" y="401" class="step">Read both again</text>
+    <path d="M245 395H272m-8-7 8 7-8 7M685 395H712m-8-7 8 7-8 7" fill="none" stroke="#425e6c" stroke-width="2"/>
+  </g>
+  <text x="32" y="459" class="tag">EXAMPLE RESPONSES</text>
+  <text x="441" y="459" class="tag">BEFORE</text><text x="580" y="459" class="tag">AFTER</text><text x="710" y="459" class="tag">RESULT</text>
+  <path class="line" d="M30 470H930M30 517H930"/>
+  <text class="code" x="32" y="500">/api/v1/telemetry/metrics</text>
+  <text x="460" y="500">12</text><text x="594" y="500">13</text>
+  <text class="good" x="710" y="500">Pass · increased</text>
+  <text class="code" x="32" y="547">/api/v1/metrics</text>
+  <text x="460" y="547">12</text><text x="594" y="547">12</text>
+  <text class="bad" x="710" y="547">Fail · unchanged</text>
+  <rect x="30" y="566" width="900" height="46" rx="8" fill="#fff1e7"/>
+  <text x="48" y="595" class="bad">Example failure</text>
+  <text x="229" y="595" class="small">The log arrived. The counter must increase on both APIs.</text>
+</svg>
